@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Me?</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffcce6 0%, #ffccf2 50%, #f2ccff 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #ff66b3;
+        }
+        
+        h1 {
+            color: #ff3385;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background-color: #66ff66;
+            color: #006600;
+        }
+        
+        .btn-no {
+            background-color: #ff6666;
+            color: #660000;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 51, 133, 0.7);
+            animation: float 4s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        .teddy {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23d4a76a"/><circle cx="35" cy="40" r="5" fill="%23333"/><circle cx="65" cy="40" r="5" fill="%23333"/><path d="M40,60 Q50,70 60,60" fill="none" stroke="%23333" stroke-width="2"/><circle cx="30" cy="30" r="8" fill="%23d4a76a"/><circle cx="70" cy="30" r="8" fill="%23d4a76a"/></svg>');
+            background-size: contain;
+            animation: bounce 2s infinite alternate;
+            z-index: 5;
+        }
+        
+        .flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .flower {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30"><circle cx="15" cy="15" r="5" fill="%23ffcc00"/><circle cx="15" cy="5" r="3" fill="%23ff66b3"/><circle cx="25" cy="10" r="3" fill="%23ff66b3"/><circle cx="25" cy="20" r="3" fill="%23ff66b3"/><circle cx="15" cy="25" r="3" fill="%23ff66b3"/><circle cx="5" cy="20" r="3" fill="%23ff66b3"/><circle cx="5" cy="10" r="3" fill="%23ff66b3"/></svg>');
+            animation: sway 3s infinite ease-in-out;
+            opacity: 0.7;
+        }
+        
+        .message {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #ff3385;
+            font-weight: bold;
+            animation: flyIn 1s forwards;
+            display: none;
+            z-index: 20;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        
+        @keyframes sway {
+            0% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(-5deg); }
+        }
+        
+        @keyframes flyIn {
+            0% { transform: translateY(-100px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes bearHug {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0;
+            z-index: 15;
+        }
+        
+        .kiss {
+            position: absolute;
+            font-size: 30px;
+            color: #ff3385;
+            animation: float 3s ease-in-out forwards;
+            z-index: 15;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="question">Do you love me?</h1>
+        <div class="buttons">
+            <button id="yesBtn" class="btn btn-yes">YES ❤️</button>
+            <button id="noBtn" class="btn btn-no">NO 😢</button>
+        </div>
+        <div class="hearts" id="hearts"></div>
+        <div class="flowers" id="flowers"></div>
+        <div class="teddy" id="teddy"></div>
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const question = document.getElementById('question');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const heartsContainer = document.getElementById('hearts');
+        const flowersContainer = document.getElementById('flowers');
+        const teddy = document.getElementById('teddy');
+        const message = document.getElementById('message');
+        let yesSize = 1.2;
+        let clickCount = 0;
+        
+        const followUpQuestions = [
+            "Are you sure? 🥺",
+            "Really sure? 😔",
+            "Think again! 💭",
+            "Last chance! ⏳",
+            "Surely not? 😟",
+            "You might regret this! 😥",
+            "Give it another thought! 🤔",
+            "Are you absolutely certain? 😢",
+            "This could be a mistake! 😭",
+            "Have a heart! 💖",
+            "Don't be so cold! ❄️",
+            "Change of heart? 💘",
+            "Wouldn't you reconsider? 🥰",
+            "Is that your final answer? 😳",
+            "You're breaking my heart 💔"
+        ];
+        
+        // Position teddy bear randomly at start
+        positionTeddy();
+        
+        // Create floating hearts
+        function createHearts() {
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        // Create flowers
+        function createFlowers() {
+            for (let i = 0; i < 15; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = Math.random() * 100 + '%';
+                flower.style.animationDelay = Math.random() * 3 + 's';
+                flower.style.width = (Math.random() * 20 + 20) + 'px';
+                flower.style.height = (Math.random() * 20 + 20) + 'px';
+                flowersContainer.appendChild(flower);
+            }
+        }
+        
+        // Position teddy bear
+        function positionTeddy() {
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            teddy.style.left = (Math.random() * (containerRect.width - 100)) + 'px';
+            teddy.style.top = (Math.random() * (containerRect.height - 100)) + 'px';
+        }
+        
+        // Make teddy bear dance
+        function danceTeddy() {
+            teddy.style.animation = 'bearHug 0.5s infinite';
+            setTimeout(() => {
+                teddy.style.animation = 'bounce 2s infinite alternate';
+            }, 2000);
+        }
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff3385', '#66ff66', '#6666ff', '#ffff66', '#ff66ff', '#66ffff'];
+            const container = document.querySelector('.container');
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = (Math.random() * 10 + 5) + 'px';
+                
+                const animationDuration = Math.random() * 3 + 2;
+                confetti.style.animation = `fall ${animationDuration}s linear forwards`;
+                
+                container.appendChild(confetti);
+                
+                // Animate confetti
+                setTimeout(() => {
+                    confetti.style.opacity = '1';
+                    confetti.style.top = '100%';
+                }, 10);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, animationDuration * 1000);
+            }
+            
+            // Add CSS for falling animation
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes fall {
+                    to {
+                        top: 100%;
+                        opacity: 1;
+                        transform: rotate(360deg);
+                    }
+                }
+                @keyframes bearHug {
+                    0% { transform: translateY(0) scale(1); }
+                    50% { transform: translateY(-10px) scale(1.2); }
+                    100% { transform: translateY(0) scale(1); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Create flying kisses
+        function createKisses() {
+            for (let i = 0; i < 20; i++) {
+                const kiss = document.createElement('div');
+                kiss.classList.add('kiss');
+                kiss.innerHTML = '💋';
+                kiss.style.left = Math.random() * 100 + '%';
+                kiss.style.top = '100%';
+                kiss.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                document.body.appendChild(kiss);
+                
+                setTimeout(() => {
+                    kiss.style.top = '-50px';
+                }, 10);
+                
+                setTimeout(() => {
+                    kiss.remove();
+                }, 3000);
+            }
+        }
+        
+        // Initialize elements
+        createHearts();
+        createFlowers();
+        
+        noBtn.addEventListener('click', function() {
+            clickCount++;
+            
+            if (clickCount < followUpQuestions.length) {
+                question.textContent = followUpQuestions[clickCount - 1];
+            } else {
+                // If we've run out of questions, start over
+                const randomIndex = Math.floor(Math.random() * followUpQuestions.length);
+                question.textContent = followUpQuestions[randomIndex];
+            }
+            
+            // Make the YES button bigger
+            yesSize += 0.3;
+            yesBtn.style.fontSize = `${yesSize}rem`;
+            yesBtn.style.padding = `${10 + clickCount*2}px ${20 + clickCount*4}px`;
+            
+            // Move the NO button randomly to make it harder to click
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${Math.random() * maxX}px`;
+            noBtn.style.top = `${Math.random() * maxY}px`;
+            
+            // Make teddy bear sad
+            teddy.style.backgroundImage = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23d4a76a\'/><circle cx=\'35\' cy=\'40\' r=\'5\' fill=\'%23333\'/><circle cx=\'65\' cy=\'40\' r=\'5\' fill=\'%23333\'/><path d=\'M40,70 Q50,60 60,70\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2\'/><circle cx=\'30\' cy=\'30\' r=\'8\' fill=\'%23d4a76a\'/><circle cx=\'70\' cy=\'30\' r=\'8\' fill=\'%23d4a76a\'/></svg>")';
+            
+            // Show sad message from teddy
+            showMessage("Teddy is sad 😢 Please say YES!", 2000);
+        });
+        
+        yesBtn.addEventListener('click', function() {
+            question.textContent = "I love you too! ❤️❤️❤️";
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            
+            // Make teddy bear happy and dance
+            teddy.style.backgroundImage = 'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><circle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%23d4a76a\'/><circle cx=\'35\' cy=\'40\' r=\'5\' fill=\'%23333\'/><circle cx=\'65\' cy=\'40\' r=\'5\' fill=\'%23333\'/><path d=\'M40,60 Q50,70 60,60\' fill=\'none\' stroke=\'%23333\' stroke-width=\'2\'/><circle cx=\'30\' cy=\'30\' r=\'8\' fill=\'%23d4a76a\'/><circle cx=\'70\' cy=\'30\' r=\'8\' fill=\'%23d4a76a\'/></svg>")';
+            danceTeddy();
+            
+            // Create celebration effects
+            createConfetti();
+            createKisses();
+            
+            // Change background to celebration mode
+            document.body.style.background = 'linear-gradient(135deg, #ff66b3 0%, #ff9933 50%, #ffcc00 100%)';
+            document.querySelector('.container').style.borderColor = '#ffcc00';
+            
+            // Show happy message
+            showMessage("Yay! Teddy is so happy! 🧸💖", 0);
+            
+            // Create more hearts and flowers
+            setInterval(createHearts, 300);
+            setInterval(createFlowers, 1000);
+        });
+        
+        // Make the NO button run away when hovered (after first few clicks)
+        noBtn.addEventListener('mouseover', function() {
+            if (clickCount > 2) {
+                const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+                const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${Math.random() * maxX}px`;
+                noBtn.style.top = `${Math.random() * maxY}px`;
+                noBtn.style.transition = 'all 0.3s ease';
+            }
+        });
+        
+        // Show message from teddy
+        function showMessage(text, duration) {
+            message.textContent = text;
+            message.style.display = 'block';
+            message.style.animation = 'flyIn 0.5s forwards';
+            
+            if (duration > 0) {
+                setTimeout(() => {
+                    message.style.animation = 'flyIn 0.5s reverse forwards';
+                    setTimeout(() => {
+                        message.style.display = 'none';
+                    }, 500);
+                }, duration);
+            }
+        }
+        
+        // Teddy bear follows mouse after yes is clicked
+        document.addEventListener('mousemove', function(e) {
+            if (yesBtn.style.display === 'none') {
+                const x = e.clientX - 50;
+                const y = e.clientY - 50;
+                teddy.style.left = x + 'px';
+                teddy.style.top = y + 'px';
+                teddy.style.transition = 'all 0.5s ease';
+            }
+        });
+    </script>
+</body>
+</html>
